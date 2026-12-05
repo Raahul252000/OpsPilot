@@ -1,39 +1,80 @@
-    opspilot/
-    │
+Directory structure:
+└── OpsPilot/
+    ├── README.md
+    ├── OpsPilot_Complete_Flow_and_Roadmap.md
+    ├── OpsPilot_Project_Notes.md
+    ├── project_notes.txt
+    ├── requirements.txt
     ├── app/
     │   ├── __init__.py
     │   ├── main.py
-    │   │
-    │   ├── api/
-    │   │   ├── __init__.py
-    │   │   └── incidents.py
-    │   │
     │   ├── core/
     │   │   ├── __init__.py
     │   │   └── config.py
-    │   │
+    │   ├── routes/
+    │   │   ├── __init__.py
+    │   │   └── incident.py
+    │   ├── schemas/
+    │   │   ├── classification.py
+    │   │   └── incidents.py
     │   ├── services/
     │   │   ├── __init__.py
+    │   │   ├── incident.py
+    │   │   ├── incident_classifier.py
+    │   │   ├── incident_investigator.py
     │   │   ├── llm.py
-    │   │   ├── rag.py
-    │   │   └── incident.py
-    │   │
-    │   ├── tools/
-    │   │   └── __init__.py
-    │   │
-    │   └── schemas/
+    │   │   ├── agent/
+    │   │   │   ├── __init__.py
+    │   │   │   └── incident_investigator_agent.py
+    │   │   └── rag/
+    │   │       ├── __init__.py
+    │   │       ├── chain.py
+    │   │       ├── embeddings.py
+    │   │       ├── ingestion.py
+    │   │       ├── retriever.py
+    │   │       └── vector_store.py
+    │   ├── tests/
+    │   │   ├── __init__.py
+    │   │   ├── temp_test.py
+    │   │   ├── test_agent.py
+    │   │   ├── test_classifier_ollama.py
+    │   │   ├── test_embeddings.py
+    │   │   ├── test_incident_investigator.py
+    │   │   ├── test_knowledge_base_tool.py
+    │   │   ├── test_llm.py
+    │   │   ├── test_ollama.py
+    │   │   ├── test_ollama_tool_calling.py
+    │   │   ├── test_rag_chain.py
+    │   │   ├── test_rag_ingestion.py
+    │   │   ├── test_rag_ollama.py
+    │   │   ├── test_retriever.py
+    │   │   ├── test_search_application_logs.py
+    │   │   └── test_tool_calling.py
+    │   └── tools/
     │       ├── __init__.py
-    │       └── incident.py
-    │
+    │       ├── get_service_metrics.py
+    │       ├── search_application_logs.py
+    │       └── search_knowledge_base.py
     ├── knowledge_base/
-    │
-    ├── tests/
-    │   └── __init__.py
-    │
-    ├── .env
-    ├── .gitignore
-    ├── requirements.txt
-    └── README.md
+    │   ├── README.md
+    │   ├── incident_reports/
+    │   │   ├── incident_db_pool_exhaustion.md
+    │   │   ├── incident_deployment_latency.md
+    │   │   └── incident_redis_cache_miss_spike.md
+    │   └── runbooks/
+    │       ├── database_connection_failures.md
+    │       ├── elevated_api_latency.md
+    │       ├── failed_deployment.md
+    │       ├── high_cpu_usage.md
+    │       ├── memory_pressure.md
+    │       └── redis_cache_issues.md
+    └── pilot/
+        ├── pyvenv.cfg
+        └── Scripts/
+            ├── activate
+            ├── activate.bat
+            ├── Activate.ps1
+            └── deactivate.bat
 
 
 Progress note:
@@ -42,3 +83,7 @@ Progress note:
 3. create the /incidents/ endpoint the report the incident by the user or another application to the opspilot.
 4. currently we can report the incident through the api and llm and classify the incident and provide the category, severity, summary and possible_impact.
 5. we need to move ahead from this point.
+
+# Tool used for creating context file:
+    Install: pip install gitingest
+    Generate context file command:  gitingest .
